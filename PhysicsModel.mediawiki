@@ -3,10 +3,17 @@ The physics model is written using practices close to object oriented paradigm c
 = Components =
 
 == physModel ==
-=== Constructor ===
-==== physModel(ifCompositor compositor) ====
-* Returns a physModel Object. Typically only one of these is needed for a single game. 
+=== Fields ===
+* physObjList : Array of objects which require kinematic updates. 
+* collisionPairList : Array of collisionPair objects to be checked for overlaps.
+* openOverlaps : Array of all the objects with overlaps that need to be resolved. Set during checkOverlaps(), resolved during runCollisions()
+* compositor : roCompositor to be used for rendering
+
 === Methods ===
+==== physModel(ifCompositor compositor) ====
+* Constructor
+* Returns a physModel Object. Typically only one of these is needed for a single game. 
+
 ==== createPhysObj(x,y,w,h,spriteFilePath as string) ====
 * Creates a new PhysObj object at the location (x,y) with size (w,h) using the sprite at the path spriteFilePath.
 * The new physObj is added to the physModel list which means it will be updated when runPhysics() & updateDisplay() are called. 
@@ -24,4 +31,20 @@ The physics model is written using practices close to object oriented paradigm c
 * Adds the collidable objects (could also be object groups) obj1, & obj2 to the new collision pair.
 * Adds the new collision pair to the physModel collisionPair list.
 * This means that the collision pair will be checked when the checkOverlaps() method is called. 
+
+==== runPhysics(dt) ====
+* Calls the following methods
+** m.runKinematics(m.physObjList, dt) : Updates kinematics of every object in the physObj list
+** m.checkOverlaps() : Checks overlaps of each collision pair in the collision pair list. Overlaps are added to the overlap list.
+** m.resolveCollisions(m.openOverlaps) : Calls collision callback function on each overlap in the overlap list & optionally calls resolveCollision for each object associated.
+
+==== runKinematics(objList, dt) ====
+
+==== updateDisplay() ====
+
+==== checkOverlaps() ====
+
+==== resolveCollisions() ====
+
+==== addOverlapToOpenList() ====
 
