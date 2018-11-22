@@ -1,0 +1,15 @@
+The RG2D framework is intended to be generic to make simple games quick & easy to make.
+
+== Game Play Functional Flow == 
+Function call flow & hierarchy. File of function origin is in [square brackets]. '''Bold functions''' are intended to be modified by the developer. 
+
+* Main() [main.brs]
+** '''rg2dSetGameParameters()''' [myTemplate.brs]
+** (Setup screen, compositor, physicsModel, scoreboard, & other settings)
+** '''rg2dLoadSounds()''' [myTemplate.brs]
+** '''rg2dLoadSprites()''' [myTemplate.brs]
+** rg2dSetupMainScreen() [main.brs]
+** (Enter main menu loop) -> Handles input for menu selection
+** '''rg2dMenuItemSelected()''' [myTemplate.brs] -> 
+*** rg2dPlayGame() [playGame.brs] -> Enter the game setup, level setup, & inner game loop
+**** Init 
