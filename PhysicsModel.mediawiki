@@ -48,3 +48,53 @@ The physics model is written using practices close to object oriented paradigm c
 
 ==== addOverlapToOpenList() ====
 
+== physObj ==
+=== Fields ===
+
+=== Methods === 
+==== physObj(sprite,bmap) ====
+* Constructor
+
+==== setGravity(gx, gy) ====
+
+==== runKinematics(dt) ==== 
+
+==== resolveCollision() ====
+
+==== getBoundaryDefinition() ====
+
+==== updateDisplay() ====
+
+==== isPhysObjGroup() ====
+
+==== setSpriteFrame() ====
+
+==== clear() ====
+
+=== Fields ==
+
+== physObjGroup ==
+=== Methods ===
+=== Fields === 
+
+== collectiveRotationalPhysObj ==
+=== Methods ===
+=== Fields === 
+
+== physObjFixedRadialElement ==
+=== Methods ===
+=== Fields === 
+
+== fixedBoxCollider ==
+=== Methods ===
+=== Fields === 
+
+= Interface Definitions = 
+== Kinematic == 
+
+== Collidable == 
+
+== Displayable == 
+
+
+
