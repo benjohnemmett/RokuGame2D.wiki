@@ -10,6 +10,14 @@ Function call flow & hierarchy. File of function origin is in [square brackets].
 ** '''rg2dLoadSprites()''' [myTemplate.brs]
 ** rg2dSetupMainScreen() [main.brs]
 ** (Enter main menu loop) -> Handles input for menu selection
-** '''rg2dMenuItemSelected()''' [myTemplate.brs] -> 
+** '''rg2dMenuItemSelected()''' [myTemplate.brs]
 *** rg2dPlayGame() [playGame.brs] -> Enter the game setup, level setup, & inner game loop
-**** Init 
+**** (Initialization stuff)
+**** '''rg2dGameInit()''' [myTemplate.brs] 
+**** (Game Level Loop) 
+***** '''rg2dLoadLevel(int level)''' [myTemplate.brs]
+***** (Inner Game Loop)
+****** (Get User Input)
+****** '''rg2dInnerGameLoopUpdate(dt, button)''' [myTemplate.brs]
+****** runphysics(dt)
+****** updateDisplay()
