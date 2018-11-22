@@ -1,0 +1,27 @@
+The physics model is written using practices close to object oriented paradigm couched into Brightscript capabilities. Objects are instantiated as roAssociativeArrays (synonymous with the standard map/dictionary datatype). Both object fields and methods are stored in a single roAssociativeArray.  
+
+= Components =
+
+== physModel ==
+=== Constructor ===
+==== physModel(ifCompositor compositor) ====
+* Returns a physModel Object. Typically only one of these is needed for a single game. 
+=== Methods ===
+==== createPhysObj(x,y,w,h,spriteFilePath as string) ====
+* Creates a new PhysObj object at the location (x,y) with size (w,h) using the sprite at the path spriteFilePath.
+* The new physObj is added to the physModel list which means it will be updated when runPhysics() & updateDisplay() are called. 
+
+==== createPhysObjGroup() ====
+* Creates a new PhysObjGroup object.
+* This object is added to the physModel list which means that objects added to this group will be updated when runPhysics() & updateDisplay() are called. 
+
+==== addCollisionPair(cp) ====
+* Adds the collision pair, cp, to the physModel collisionPair list.
+* This means that the collision pair will be checked when the checkOverlaps() method is called. 
+
+==== createCollisionPair(iCollidable obj1, iCollidable obj2) ====
+* Creates a new collision pair.
+* Adds the collidable objects (could also be object groups) obj1, & obj2 to the new collision pair.
+* Adds the new collision pair to the physModel collisionPair list.
+* This means that the collision pair will be checked when the checkOverlaps() method is called. 
+
