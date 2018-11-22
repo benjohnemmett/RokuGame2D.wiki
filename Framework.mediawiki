@@ -1,23 +1,28 @@
-The RG2D framework is intended to be generic to make simple games quick & easy to make.
+The RG2D framework is intended to be generic to make simple games quick & easy to make. Generic code such as menu handling & executing a game loop are included. It is necessary for the developer to fill in certain functions with code specific to their game.
 
 == Game Play Functional Flow == 
-Function call flow & hierarchy. File of function origin is in [square brackets]. '''Bold functions''' are intended to be modified by the developer. 
+Function call flow & hierarchy. 
+* <u>Function names are underlined</u>
+* File of function origin is in [square brackets]. 
+* '''Bold functions''' are intended to be modified by the developer. 
+<p>
 
-* Main() [main.brs]
-** '''rg2dSetGameParameters()''' [myTemplate.brs]
+Sub-bullets indicate a function called within a function.
+* <u>Main()</u> [main.brs]
+** '''<u>rg2dSetGameParameters()</u>''' [myTemplate.brs]
 ** (Setup screen, compositor, physicsModel, scoreboard, & other settings)
-** '''rg2dLoadSounds()''' [myTemplate.brs]
-** '''rg2dLoadSprites()''' [myTemplate.brs]
-** rg2dSetupMainScreen() [main.brs]
+** '''<u>rg2dLoadSounds()</u>''' [myTemplate.brs]
+** '''<u>rg2dLoadSprites()</u>''' [myTemplate.brs]
+** <u>rg2dSetupMainScreen()</u> [main.brs]
 ** (Enter main menu loop) -> Handles input for menu selection
-*** '''rg2dMenuItemSelected()''' [myTemplate.brs]
-**** rg2dPlayGame() [playGame.brs] -> Enter the game setup, level setup, & inner game loop
+*** '''<u>rg2dMenuItemSelected()</u>''' [myTemplate.brs]
+**** <u>rg2dPlayGame()</u> [playGame.brs] -> Enter the game setup, level setup, & inner game loop
 ***** (Initialization stuff)
-***** '''rg2dGameInit()''' [myTemplate.brs] 
+***** '''<u>rg2dGameInit()</u>''' [myTemplate.brs] 
 ***** (Game Level Loop) 
-****** '''rg2dLoadLevel(int level)''' [myTemplate.brs]
+****** '''<u>rg2dLoadLevel(int level)</u>''' [myTemplate.brs]
 ****** (Inner Game Loop)
 ******* (Get User Input)
-******* '''rg2dInnerGameLoopUpdate(dt, button)''' [myTemplate.brs]
-******* runphysics(dt)
-******* updateDisplay()
+******* '''<u>rg2dInnerGameLoopUpdate(dt, button)</u>''' [myTemplate.brs]
+******* <u>runphysics(dt)</u>
+******* <u>updateDisplay()</u>
